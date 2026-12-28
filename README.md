@@ -43,8 +43,8 @@ library.
 
 ## Requirements
 
-- Go **1.26** or later (the minimum in `go.mod`; CI also tests the latest
-  Go release).
+- Go **1.26** or later (the minimum in `go.mod`; CI runs the tests on the
+  latest Go release).
 
 ## Installation
 
@@ -731,10 +731,11 @@ GitHub Actions runs these workflows. They are the same in `ocpp16types` and
 The CI workflow has these jobs:
 
 1. Module hygiene: `go mod verify`, and `go mod tidy` must change nothing.
-2. Test, with two Go versions: `oldstable` (the `go.mod` minimum) and `stable`.
-   Every test level once under the race detector, each package held to its
-   coverage floor (`make test-coverage`); Codecov upload on `stable`. Codecov
-   requires 100% coverage of the project and of each patch.
+2. Test, on the latest stable Go. Every test level once under the race
+   detector, each package held to its coverage floor (`make test-coverage`),
+   then the Codecov upload. The other jobs compile the module with the
+   `go.mod` minimum. Codecov requires 100% coverage of the project and of each
+   patch.
 3. `golangci-lint` v2.15.0. It runs staticcheck.
 4. `go vet`, then again with `GOARCH=386`, so the code also compiles where `int`
    has 32 bits. Then the test-levels check (`make lint-levels`).

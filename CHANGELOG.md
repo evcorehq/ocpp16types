@@ -18,6 +18,8 @@ links the pull request.
 
 ## [Unreleased]
 
+## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
+
 ### Build System and CI
 
 - Add bats tests of the release scripts (`scripts/*.bats`, from the shared
@@ -540,7 +542,7 @@ with the new one.
 
 First tagged release.
 
-[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.1...HEAD
 [0.1.0]: https://github.com/evcorehq/ocpp16types/releases/tag/v0.1.0
 [#15]: https://github.com/evcorehq/ocpp16types/pull/15
 [#16]: https://github.com/evcorehq/ocpp16types/pull/16

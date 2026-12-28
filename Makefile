@@ -109,6 +109,9 @@ lint: ## Run golangci-lint (it includes staticcheck), go vet and the test-levels
 	@GOOS=linux GOARCH=386 go vet ./...
 	@$(TESTLEVELS) .
 
+lint-levels: ## Check that each test file belongs to one test level (docs/testing.md section 4).
+	@$(TESTLEVELS) .
+
 lint-md: ## Run markdownlint (MARKDOWNLINT_VERSION, needs npx) on every Markdown file. Fails on any finding.
 	@npx --yes markdownlint-cli@$(MARKDOWNLINT_VERSION) --config .markdownlint.json --ignore node_modules --ignore reports '**/*.md'
 

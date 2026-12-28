@@ -18,6 +18,10 @@ links the pull request.
 
 ## [Unreleased]
 
+### Build System
+
+- The workflow Weekly is now Full tests, and Weekly Security is now Security.
+
 ## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
 
 ### Build System and CI

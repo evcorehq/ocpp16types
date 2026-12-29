@@ -25,6 +25,9 @@ links the pull request.
 - The workflow Weekly is now Full tests, and Weekly Security is now Security.
 - `make test-fuzz` fails when a package does not compile. Before, it left out the
   fuzz targets of that package and passed.
+  ([#126](https://github.com/evcorehq/ocpp16types/pull/126))
+- CI also shows the compile errors of `go vet` at their line in the pull request.
+  ([#126](https://github.com/evcorehq/ocpp16types/pull/126))
 
 ## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
 

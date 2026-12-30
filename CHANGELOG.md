@@ -25,6 +25,7 @@ links the pull request.
   value.
 - A test checks that each class copies its pointers and lists, in the
   constructor and in the accessors.
+  ([#131](https://github.com/evcorehq/ocpp16types/pull/131))
 
 ### Build System
 

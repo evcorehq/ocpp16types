@@ -58,6 +58,7 @@ links the pull request.
   ([#128](https://github.com/evcorehq/ocpp16types/pull/128))
 - `make test-fuzz` runs each target for a number of inputs, not for a time. With
   a time, Go can fail when no input failed.
+  ([#132](https://github.com/evcorehq/ocpp16types/pull/132))
 
 ## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
 

@@ -38,6 +38,11 @@ links the pull request.
   at the end.
 - The Release workflow checks a tag with the GPG keys of the maintainer's
   account. The organization has no key, so the check failed for every tag.
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when no push address of origin has it, so the release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
 

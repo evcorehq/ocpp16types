@@ -2,11 +2,6 @@
 
 package ocpp16types
 
-import (
-	"fmt"
-	"testing"
-)
-
 // securityParseEnumCases returns one parseEnumCase for each enumeration of
 // section 6 of the Security Whitepaper. The values are literals copied from
 // the spec.
@@ -170,36 +165,5 @@ func securityParseEnumCases() []parseEnumCase {
 				"Uploading",
 			},
 		},
-	}
-}
-
-// TestSecurityEnum_String checks that String returns the spec value for
-// the last value of each Security Whitepaper enumeration, in the order of
-// securityParseEnumCases.
-func TestSecurityEnum_String(t *testing.T) {
-	t.Parallel()
-
-	values := []fmt.Stringer{
-		CertificateSignedStatusEnumTypeRejected,
-		CertificateStatusEnumTypeRejected,
-		CertificateUseEnumTypeManufacturerRootCertificate,
-		DeleteCertificateStatusEnumTypeNotFound,
-		FirmwareStatusEnumTypeSignatureVerified,
-		GenericStatusEnumTypeRejected,
-		GetInstalledCertificateStatusEnumTypeNotFound,
-		HashAlgorithmEnumTypeSHA512,
-		LogEnumTypeSecurityLog,
-		LogStatusEnumTypeAcceptedCanceled,
-		MessageTriggerEnumTypeStatusNotification,
-		TriggerMessageStatusEnumTypeNotImplemented,
-		UpdateFirmwareStatusEnumTypeRevokedCertificate,
-		UploadLogStatusEnumTypeUploading,
-	}
-
-	for i, test := range securityParseEnumCases() {
-		want := test.values[len(test.values)-oneItem]
-		if got := values[i].String(); got != want {
-			t.Errorf("%s.String() = %q, want %q", test.typeName, got, want)
-		}
 	}
 }

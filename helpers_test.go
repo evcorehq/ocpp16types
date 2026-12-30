@@ -7,11 +7,6 @@ import "testing"
 // Format strings for test failure messages. They are defined in a _test.go
 // file so that they are not part of the public API.
 const (
-	// ErrorWantContains is used in tests to verify error messages contain
-	// expected substrings. The first parameter is the actual error, and the
-	// second parameter is the expected substring.
-	ErrorWantContains = "error = %v, want error containing '%s'"
-
 	// ErrorWantNil is used in tests when an error was expected but nil was
 	// returned. Parameter: description of the condition that should have
 	// caused an error.
@@ -26,14 +21,6 @@ const (
 	// the second parameter is the actual value, and the third parameter
 	// is the expected value.
 	ErrorMethodMismatch = "%s = %v, want %v"
-
-	// ErrorIsValidTrue is used in tests when IsValid() returned true but
-	// false was expected. Parameter: the type name and value tested.
-	ErrorIsValidTrue = "%s.IsValid() = true, want false"
-
-	// ErrorIsValidFalse is used in tests when IsValid() returned false but
-	// true was expected. Parameter: the type name and value tested.
-	ErrorIsValidFalse = "%s.IsValid() = false, want true"
 )
 
 // requireValidationError checks that err holds exactly one

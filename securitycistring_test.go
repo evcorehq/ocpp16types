@@ -24,7 +24,7 @@ func securityCiStringCases() []securityCiStringCase {
 	return []securityCiStringCase{
 		{
 			name:    "CiString40Type",
-			maxLen:  ciString40Max,
+			maxLen:  40,
 			rule:    ciString40Rule,
 			section: "Security 6.5",
 			build: func(input string) (string, string, error) {
@@ -35,7 +35,7 @@ func securityCiStringCases() []securityCiStringCase {
 		},
 		{
 			name:    "CiString128Type",
-			maxLen:  ciString128Max,
+			maxLen:  128,
 			rule:    ciString128Rule,
 			section: "Security 6.6",
 			build: func(input string) (string, string, error) {

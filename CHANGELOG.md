@@ -23,6 +23,8 @@ links the pull request.
 - One table in `enum_test.go` checks `Parse<Enum>`, `IsValid` and `String` for
   every value of every enumeration. It replaces 35 test files with one test per
   value.
+- A test checks that each class copies its pointers and lists, in the
+  constructor and in the accessors.
 
 ### Build System
 

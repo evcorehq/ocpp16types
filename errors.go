@@ -23,10 +23,9 @@ var (
 	// is too long (sections 7.15 to 7.19) or a value that is not in an
 	// enumeration. It is also the sentinel error for a package limit: a
 	// value that the spec allows but that the package cannot hold or
-	// convert. There are five: a leap second, a fraction finer than a
-	// nanosecond and a year outside 0000 to 9999 in UTC in [NewDateTime],
-	// an int outside the signed 32-bit range in [NewInteger], and a value
-	// that [Decimal.Float64] cannot convert.
+	// convert. There are three: a year outside 0000 to 9999 in UTC in
+	// [NewDateTime], an int outside the signed 32-bit range in
+	// [NewInteger], and a value that [Decimal.Float64] cannot convert.
 	// For a package limit, [ValidationError] Section is empty and Rule
 	// starts with "package limit: ". The godoc of each constructor lists
 	// the rules it checks and the spec section of each rule. Use
@@ -104,8 +103,8 @@ type ValidationError struct {
 	// for example "Security 6.9", because the whitepaper numbers its
 	// sections from 1 too. It is empty when no section states the rule, in
 	// two cases:
-	//   - A package limit, such as a leap second, which time.Time cannot
-	//     hold. Rule then starts with "package limit: ".
+	//   - A package limit, such as a date-time with a year outside 0000 to
+	//     9999 in UTC. Rule then starts with "package limit: ".
 	//   - The decimal notation that [NewDecimal] checks. Chapter 7 uses the
 	//     field type decimal but has no section that defines its notation.
 	//     Rule then starts with "decimal notation: ".

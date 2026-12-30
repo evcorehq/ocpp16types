@@ -13,6 +13,10 @@ const (
 	// testTimestamp is a valid RFC3339 UTC timestamp used across test
 	// files.
 	testTimestamp = "2024-01-15T10:30:00Z"
+	// testLeapSecond is the last leap second, of 2016.
+	testLeapSecond = "2016-12-31T23:59:60Z"
+	// testAfterLeap is the second after testLeapSecond.
+	testAfterLeap = "2017-01-01T00:00:00Z"
 	// testNanoTimestamp is testTimestamp with nine fraction digits, the
 	// finest fraction that time.Time holds.
 	testNanoTimestamp = "2024-01-15T10:30:00.123456789Z"
@@ -327,33 +331,65 @@ func TestNewDateTime_FieldOutOfRange(t *testing.T) {
 	}
 }
 
+// TestNewDateTime_LeapSecond checks that a leap second is accepted and kept:
+// RFC 3339 section 5.7 allows second 60 at the end of a month in UTC.
 func TestNewDateTime_LeapSecond(t *testing.T) {
 	t.Parallel()
 
-	inputs := []string{
-		"2016-12-31T23:59:60Z",
-		"2015-06-30T23:59:60.5Z",
-		"2017-01-01T00:59:60+01:00",
-		"2024-01-15T23:59:60Z",
-		"2016-12-30T23:59:60Z",
-		"9999-12-31T23:59:60Z",
+	tests := []struct {
+		input string
+		want  string
+		value string
+	}{
+		{testLeapSecond, testLeapSecond, testAfterLeap},
+		{
+			"2015-06-30T23:59:60.5Z",
+			"2015-06-30T23:59:60.5Z",
+			"2015-07-01T00:00:00.5Z",
+		},
+		{"2017-01-01T00:59:60+01:00", testLeapSecond, testAfterLeap},
+		{
+			"2024-02-29T23:59:60z",
+			"2024-02-29T23:59:60Z",
+			"2024-03-01T00:00:00Z",
+		},
 	}
 
-	for _, input := range inputs {
-		t.Run(input, func(t *testing.T) {
+	for _, test := range tests {
+		t.Run(test.input, func(t *testing.T) {
 			t.Parallel()
 
-			_, err := NewDateTime(input)
+			dateTime := requireDateTimeString(t, test.input, test.want)
 
-			checkPackageLimit(t, input, err)
+			got := dateTime.Value().Format(time.RFC3339Nano)
+			if got != test.value {
+				t.Errorf(ErrorMethodMismatch, "Value()", got, test.value)
+			}
 		})
 	}
 }
 
-// TestNewDateTime_RangeBeforePackageLimit checks that a value with a field
-// out of range gets the range error of section 3.15, not a package limit,
-// even when it also has second 60 or a fraction finer than a nanosecond.
-func TestNewDateTime_RangeBeforePackageLimit(t *testing.T) {
+// TestNewDateTime_LeapSecondIsNotItsNeighbour checks that a leap second is
+// not equal to the second before it or after it.
+func TestNewDateTime_LeapSecondIsNotItsNeighbour(t *testing.T) {
+	t.Parallel()
+
+	leap := requireDateTimeString(t, testLeapSecond, testLeapSecond)
+
+	for _, neighbour := range []string{
+		"2016-12-31T23:59:59Z",
+		testAfterLeap,
+	} {
+		if requireDateTimeString(t, neighbour, neighbour) == leap {
+			t.Errorf("%s equals the leap second", neighbour)
+		}
+	}
+}
+
+// TestNewDateTime_LeapSecondOutOfRange checks that second 60 anywhere else
+// than at the end of a month in UTC, or beside a field out of range, gets the
+// range error of section 3.15.
+func TestNewDateTime_LeapSecondOutOfRange(t *testing.T) {
 	t.Parallel()
 
 	inputs := []string{
@@ -362,7 +398,11 @@ func TestNewDateTime_RangeBeforePackageLimit(t *testing.T) {
 		"2024-13-01T23:59:60Z",
 		"2024-99-99T99:99:00.1234567891Z",
 		"2024-02-30T10:30:00.1234567891Z",
-		// Second 60 is a leap second only at 23:59 UTC (RFC 3339 5.7).
+		// Second 60 is a leap second only at 23:59 UTC on the last day of a
+		// month (RFC 3339 5.7).
+		"2016-12-30T23:59:60Z",
+		"2024-01-15T23:59:60Z",
+		"2024-02-28T23:59:60Z",
 		"2016-12-31T10:30:60Z",
 		"2016-12-31T23:59:60+01:00",
 		"2016-12-31T23:58:60Z",
@@ -394,6 +434,18 @@ func TestNewDateTime_LongFraction(t *testing.T) {
 		},
 		{"2024-01-15T10:30:00.000000000000Z", testTimestamp},
 		{"2024-01-15T10:30:00.1000000000+01:00", "2024-01-15T09:30:00.1Z"},
+		{
+			"2024-01-15T10:30:00.12345678910Z",
+			"2024-01-15T10:30:00.1234567891Z",
+		},
+		{
+			"2024-01-15T10:30:00.0000000000001+01:00",
+			"2024-01-15T09:30:00.0000000000001Z",
+		},
+		{
+			"2016-12-31T23:59:60.0000000001Z",
+			"2016-12-31T23:59:60.0000000001Z",
+		},
 	}
 
 	for _, test := range tests {
@@ -401,25 +453,6 @@ func TestNewDateTime_LongFraction(t *testing.T) {
 			t.Parallel()
 
 			requireDateTimeString(t, test.input, test.want)
-		})
-	}
-}
-
-func TestNewDateTime_FractionFinerThanNanosecond(t *testing.T) {
-	t.Parallel()
-
-	inputs := []string{
-		"2024-01-15T10:30:00.1234567891Z",
-		"2024-01-15T10:30:00.0000000000001Z",
-	}
-
-	for _, input := range inputs {
-		t.Run(input, func(t *testing.T) {
-			t.Parallel()
-
-			_, err := NewDateTime(input)
-
-			requireInvalidDateTime(t, err)
 		})
 	}
 }

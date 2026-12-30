@@ -223,7 +223,7 @@ one tells you which rule of the spec the value breaks:
 | `Type` | OCPP type of the field | `decimal` |
 | `Value` | Rejected value as text, exactly as received. Not part of the error text (see below). | `8.15` |
 | `Rule` | Rule that the value breaks: the exact spec text where the spec states it, then any package note in square brackets, as in `<spec text> [errata v4.0 item 4.17]`. A package limit starts with `package limit:`. | `Accepts at most one digit fraction (e.g. 8.1).` |
-| `Section` | Section of OCPP 1.6 Edition 2 that states the rule. Empty when no section states it: a package limit, such as a leap second, which `time.Time` cannot hold (`Rule` starts with `package limit:`), or the decimal notation of `NewDecimal` (`Rule` starts with `decimal notation:`). | `7.14` |
+| `Section` | Section of OCPP 1.6 Edition 2 that states the rule. Empty when no section states it: a package limit, such as a date-time with a year outside 0000 to 9999 in UTC (`Rule` starts with `package limit:`), or the decimal notation of `NewDecimal` (`Rule` starts with `decimal notation:`). | `7.14` |
 | `Err` | `ErrEmptyValue` or `ErrInvalidValue` (see the rule below) | `ErrInvalidValue` |
 
 One rule decides which sentinel error wraps the failure:
@@ -234,11 +234,10 @@ One rule decides which sentinel error wraps the failure:
   as the `status` of `IdTagInfo` (7.27).
 - `ErrInvalidValue`: any other input that breaks a rule of the spec, or a
   package limit. A package limit is a value that the spec allows but that the
-  package cannot hold or convert: a leap second, a fraction finer than a
-  nanosecond or a year outside 0000 to 9999 in UTC in `NewDateTime`, an `int`
-  outside the signed 32-bit range in `NewInteger`, and a value that
-  `Decimal.Float64` cannot convert. Its `Section` is empty and its `Rule` starts
-  with `package limit:`.
+  package cannot hold or convert: a year outside 0000 to 9999 in UTC in
+  `NewDateTime`, an `int` outside the signed 32-bit range in `NewInteger`, and a
+  value that `Decimal.Float64` cannot convert. Its `Section` is empty and its
+  `Rule` starts with `package limit:`.
 
 A CiString can be empty (7.15 to 7.19), so `NewCiString20Type("")` returns no
 error.
@@ -519,7 +518,7 @@ The package covers every type of chapter 7.
 | `CiString255Type` | 7.18 | Case-insensitive string; compare with `Equal` | Printable ASCII, max 255 chars, can be empty |
 | `CiString500Type` | 7.19 | Case-insensitive string; compare with `Equal` | Printable ASCII, max 500 chars, can be empty |
 | `IdToken` | 7.28 | Identifier for authorization, such as an RFID token. Section 7.28 labels it "Type", not "Class": it holds one `CiString20Type`. Build it with `NewIdToken(CiString20Type)`; compare with `Equal` (case-insensitive, 7.28) | Same as `CiString20Type`; `NewIdToken` adds no rule |
-| `DateTime` | 3.14, 3.15 | RFC 3339 timestamp, the ISO 8601 profile of the official JSON schemas (package policy: section 3.15 names no profile); from a `time.Time` use `NewDateTime(t.UTC().Format(time.RFC3339Nano))`; without `UTC()`, an offset with seconds (old local mean times) is cut to minutes and the point in time moves. A year before 0000 or after 9999 in UTC is rejected (package limit: `String` writes a four-digit year) | Exact shape `YYYY-MM-DDThh:mm:ss[.fraction]` then `Z` or `±hh:mm`, every field with its full digits, dot before the fraction. `t` and `z` can be lower case (RFC 3339 section 5.6). Any time zone offset (3.15); stored and printed in UTC. A leap second (`23:59:60` in UTC) is rejected: `time.Time` cannot hold it (package limit, not a spec rule, with an empty `Section`). Second 60 at any other UTC time, such as `2016-12-31T23:59:60+01:00` (22:59:60 UTC), is out of range (section 3.15). An input with any field out of range always gets the section 3.15 error, before a package limit is checked. Fraction digits after the 9th must be `0` |
+| `DateTime` | 3.14, 3.15 | RFC 3339 timestamp, the ISO 8601 profile of the official JSON schemas (package policy: section 3.15 names no profile); from a `time.Time` use `NewDateTime(t.UTC().Format(time.RFC3339Nano))`; without `UTC()`, an offset with seconds (old local mean times) is cut to minutes and the point in time moves. A year before 0000 or after 9999 in UTC is rejected (package limit: `String` writes a four-digit year) | Exact shape `YYYY-MM-DDThh:mm:ss[.fraction]` then `Z` or `±hh:mm`, every field with its full digits, dot before the fraction. `t` and `z` can be lower case (RFC 3339 section 5.6). Any time zone offset (3.15); stored and printed in UTC. A leap second (`23:59:60` in UTC on the last day of a month, RFC 3339 section 5.7) is accepted, and `String` keeps its second 60; `Value` returns the next second, because `time.Time` has no second 60. Second 60 at any other UTC time, such as `2016-12-31T23:59:60+01:00` (22:59:60 UTC), is out of range (section 3.15). The fraction can have any number of digits; `String` keeps them, and `Value` cuts them after the 9th |
 | `Decimal` | 7.13, 7.14 (field type) | Exact base-10 number for the field type `decimal` (`limit`, `minChargingRate`) | Decimal notation, no NaN or infinity; no precision rule of its own. `Float64` returns an error when the value is outside the float64 range |
 | `Integer` | 7.8, 7.13, 7.14 (field type) | OCPP `integer`, signed 32-bit (`int32`) | -2147483648 to 2147483647. Field rules such as `stackLevel` >= 0 (7.8) are checked on the field. |
 

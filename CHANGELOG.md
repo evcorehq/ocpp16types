@@ -18,6 +18,16 @@ links the pull request.
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `NewDateTime` accepts a leap second, such as `2016-12-31T23:59:60Z`, which RFC
+  3339 section 5.7 allows at the end of a month in UTC. It was refused as a
+  package limit. `String` keeps second 60. `Value` returns the next second,
+  because `time.Time` has no second 60.
+- `NewDateTime` accepts a fraction with more than 9 digits: ISO 8601 (section
+  3.15) sets no limit. `String` keeps every digit, and `Value` cuts the digits
+  after the 9th.
+
 ### Tests
 
 - One table in `enum_test.go` checks `Parse<Enum>`, `IsValid` and `String` for

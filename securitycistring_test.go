@@ -18,13 +18,19 @@ type securityCiStringCase struct {
 	build   func(string) (string, string, error)
 }
 
+// The lengths in the type names of sections 6.5 and 6.6.
+const (
+	wantCiString40Max  = 40
+	wantCiString128Max = 128
+)
+
 // securityCiStringCases returns CiString40Type and CiString128Type. Each
 // build function returns Value, String and the error of the constructor.
 func securityCiStringCases() []securityCiStringCase {
 	return []securityCiStringCase{
 		{
 			name:    "CiString40Type",
-			maxLen:  40,
+			maxLen:  wantCiString40Max,
 			rule:    ciString40Rule,
 			section: "Security 6.5",
 			build: func(input string) (string, string, error) {
@@ -35,7 +41,7 @@ func securityCiStringCases() []securityCiStringCase {
 		},
 		{
 			name:    "CiString128Type",
-			maxLen:  128,
+			maxLen:  wantCiString128Max,
 			rule:    ciString128Rule,
 			section: "Security 6.6",
 			build: func(input string) (string, string, error) {

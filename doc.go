@@ -35,8 +35,9 @@
 //     errors say so. To build one from a [time.Time], call
 //     NewDateTime(t.UTC().Format(time.RFC3339Nano)). A value can be a leap
 //     second (RFC 3339 section 5.7) and have any number of fraction digits:
-//     [DateTime.String] keeps both, and [DateTime.Value] returns the next
-//     second and nanoseconds.
+//     [DateTime.String] keeps both, without the zeros at the end of the
+//     fraction, and [DateTime.Value] returns the next second and
+//     nanoseconds.
 //   - [Decimal]: exact base-10 numbers for the field type "decimal", used
 //     by limit (section 7.14) and minChargingRate (section 7.13). Those
 //     two fields accept at most one fraction digit (for example 8.1);
@@ -234,7 +235,7 @@
 // every rule that the package checks; rules that the spec states for a
 // message, not for a type, are checked by the message library. Two types
 // store one canonical form of the input: DateTime stores the same point in
-// time in UTC (fraction digits after the 9th must be zeros, so no value is
+// time in UTC (without the zeros at the end of the fraction, and never
 // rounded), and Decimal stores the same number without a plus sign or
 // redundant zeros ("+08.10" becomes "8.1"). [Decimal.Float64] returns the
 // nearest float64, and an error instead of an infinity or 0 when the value

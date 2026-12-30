@@ -4,6 +4,7 @@ package ocpp16types
 
 import (
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -27,15 +28,15 @@ type parseEnumCase struct {
 	values   []string
 }
 
-// parseFunc adapts a Parse<Enum> function to a function that returns the
-// parsed value as a plain string, so one table can hold every enumeration.
-func parseFunc[T ~string](
+// parseFunc adapts a Parse<Enum> function to a function that returns the text
+// of the parsed value, so one table can hold every enumeration.
+func parseFunc[T fmt.Stringer](
 	parse func(string) (T, error),
 ) func(string) (string, error) {
 	return func(input string) (string, error) {
 		value, err := parse(input)
 
-		return string(value), err
+		return value.String(), err
 	}
 }
 

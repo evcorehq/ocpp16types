@@ -18,6 +18,12 @@ links the pull request.
 
 ## [Unreleased]
 
+### Tests
+
+- One table in `enum_test.go` checks `Parse<Enum>`, `IsValid` and `String` for
+  every value of every enumeration. It replaces 35 test files with one test per
+  value.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -30,6 +36,8 @@ links the pull request.
   ([#126](https://github.com/evcorehq/ocpp16types/pull/126))
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
+- The Release workflow checks a tag with the GPG keys of the maintainer's
+  account. The organization has no key, so the check failed for every tag.
 
 ## [1.2.1](https://github.com/evcorehq/ocpp16types/compare/v1.2.0...v1.2.1) (2026-12-28)
 

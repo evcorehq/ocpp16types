@@ -18,6 +18,8 @@ links the pull request.
 
 ## [Unreleased]
 
+## [1.2.2](https://github.com/evcorehq/ocpp16types/compare/v1.2.1...v1.2.2) (2026-12-31)
+
 ### Bug Fixes
 
 - `NewDateTime` accepts a leap second, such as `2016-12-31T23:59:60Z`, which RFC
@@ -600,7 +602,7 @@ with the new one.
 
 First tagged release.
 
-[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.2...HEAD
 [0.1.0]: https://github.com/evcorehq/ocpp16types/releases/tag/v0.1.0
 [#15]: https://github.com/evcorehq/ocpp16types/pull/15
 [#16]: https://github.com/evcorehq/ocpp16types/pull/16

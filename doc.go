@@ -36,8 +36,8 @@
 //     NewDateTime(t.UTC().Format(time.RFC3339Nano)). A value can be a leap
 //     second (RFC 3339 section 5.7) and have any number of fraction digits:
 //     [DateTime.String] keeps both, without the zeros at the end of the
-//     fraction, and [DateTime.Value] returns the start of the next
-//     second, and nanoseconds.
+//     fraction. [DateTime.Value] returns the start of the next second for a
+//     leap second, and keeps at most nine fraction digits of any other time.
 //   - [Decimal]: exact base-10 numbers for the field type "decimal", used
 //     by limit (section 7.14) and minChargingRate (section 7.13). Those
 //     two fields accept at most one fraction digit (for example 8.1);

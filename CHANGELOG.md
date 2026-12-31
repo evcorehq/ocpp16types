@@ -18,6 +18,8 @@ links the pull request.
 
 ## [Unreleased]
 
+## [1.2.3](https://github.com/evcorehq/ocpp16types/compare/v1.2.2...v1.2.3) (2027-01-01)
+
 ### Bug Fixes
 
 - `DateTime.Value` returns the start of the next second for a leap second with a
@@ -609,7 +611,7 @@ with the new one.
 
 First tagged release.
 
-[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp16types/compare/v1.2.3...HEAD
 [0.1.0]: https://github.com/evcorehq/ocpp16types/releases/tag/v0.1.0
 [#15]: https://github.com/evcorehq/ocpp16types/pull/15
 [#16]: https://github.com/evcorehq/ocpp16types/pull/16

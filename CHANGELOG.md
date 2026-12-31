@@ -23,6 +23,7 @@ links the pull request.
 - `DateTime.Value` returns the start of the next second for a leap second with a
   fraction. `23:59:60.9Z` gave `00:00:00.9Z`, which comes after `00:00:00.5Z` of
   the next day, so code that compares two times could drop the newer one.
+  ([#137](https://github.com/evcorehq/ocpp16types/pull/137))
 
 ## [1.2.2](https://github.com/evcorehq/ocpp16types/compare/v1.2.1...v1.2.2) (2026-12-31)
 
